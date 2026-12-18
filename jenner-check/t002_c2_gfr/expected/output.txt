@@ -1,0 +1,176 @@
+                                                   The Jenner System               17:37 Friday, December 18, 2026     1
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : gfr
+
+                                    N            Mean          Median       Std Error
+                                   --------------------------------------------------
+                                   60      66.1666667      64.5000000       2.1019451
+                                   --------------------------------------------------
+
+
+                                                   The Jenner System               17:37 Friday, December 18, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  gfr
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean               66.1666667    Sum Observations          3970
+                            Std Deviation      16.2815968    Variance            265.090395
+                            Skewness           0.65396782    Kurtosis             0.4123893
+                            Uncorrected SS         278322    Corrected SS        15640.3333
+                            Coeff Variation    24.6069474    Std Error Mean      2.10194511
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     66.16667     Std Deviation           16.28160
+                                 Median   64.50000     Variance               265.09040
+                                 Mode     68.00000     Range                   70.00000
+                                                       Interquartile Range     19.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  31.47878    Pr > |t|    <.0001
+                                    Sign           M        30    Pr >= |M|   <.0001
+                                    Signed Rank    S       915    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         108.0
+                                                 99%              108.0
+                                                 95%              101.5
+                                                 90%               88.0
+                                                 75% Q3            75.0
+                                                 50% Median        64.5
+                                                 25% Q1            56.0
+                                                 10%               47.0
+                                                 5%                40.0
+                                                 1%                38.0
+                                                 0% Min            38.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                             38       49           91        2
+                                             39       58           98       36
+                                             40       50          105        8
+                                             40       45          107       17
+                                             45       51          108        1
+
+
+
+                                                   The Jenner System               17:37 Friday, December 18, 2026     3
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  SampleID
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean                     30.5    Sum Observations          1830
+                            Std Deviation      17.4642492    Variance                   305
+                            Skewness                    0    Kurtosis                  -1.2
+                            Uncorrected SS          73810    Corrected SS             17995
+                            Coeff Variation    57.2598334    Std Error Mean      2.25462488
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     30.50000     Std Deviation           17.46425
+                                 Median   30.50000     Variance               305.00000
+                                 Mode       .          Range                   59.00000
+                                                       Interquartile Range     30.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  13.52775    Pr > |t|    <.0001
+                                    Sign           M        30    Pr >= |M|   <.0001
+                                    Signed Rank    S       915    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max          60.0
+                                                 99%               60.0
+                                                 95%               57.5
+                                                 90%               54.5
+                                                 75% Q3            45.5
+                                                 50% Median        30.5
+                                                 25% Q1            15.5
+                                                 10%                6.5
+                                                 5%                 3.5
+                                                 1%                 1.0
+                                                 0% Min             1.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                              1        1           56       56
+                                              2        2           57       57
+                                              3        3           58       58
+                                              4        4           59       59
+                                              5        5           60       60
+
+
+                                                   The Jenner System               17:37 Friday, December 18, 2026     4
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : median
+
+                                                           Std Dev
+                                                      ------------
+                                                         1.4142136
+                                                      ------------
+
+
+                                                   The Jenner System               17:37 Friday, December 18, 2026     5
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : gfr2
+
+                                                              Mean
+                                                      ------------
+                                                        64.9833333
+                                                      ------------
+
+
+                                                   The Jenner System               17:37 Friday, December 18, 2026     6
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : mean
+
+                                                           Std Dev
+                                                      ------------
+                                                         2.2391715
+                                                      ------------
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_c3_student_score",
+  "source_file": "C3/pgm_C3.sas",
+  "source_blob_sha": "da1d79c72e130cb3f76e16c8ccbc724ea8871c56",
+  "source_commit": "b0cf7724e8aa7295e02cc79ca9534bce06a77707",
+  "notes": "student_score.txt read inline (all 22 rows); infile replaced by datalines, analysis steps unchanged"
+}

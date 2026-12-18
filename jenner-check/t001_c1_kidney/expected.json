@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-18T17:38:11.351183Z",
+  "_captured_run_id": "r_3caba64576f243c59ad0bbdb16801882",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.DAT_KIDNEY has 60 observations and 3 variables.",
+    "NOTE: PROCEDURE LOESS used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

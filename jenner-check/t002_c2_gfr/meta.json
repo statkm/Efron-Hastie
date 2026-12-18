@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_c2_gfr",
+  "source_file": "C2/pgm_C2.sas",
+  "source_blob_sha": "be14c35dbcbb8fc2461865ffcdb21b1f7a4b4c9c",
+  "source_commit": "b0cf7724e8aa7295e02cc79ca9534bce06a77707",
+  "notes": "gfr.txt read inline (first 60 rows); infile replaced by datalines, analysis steps unchanged"
+}

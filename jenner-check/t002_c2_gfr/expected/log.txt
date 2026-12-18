@@ -1,0 +1,239 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          proc product_status;
+5          run;
+For Base Jenner Software ...
+ Custom version information: v1.5.144
+ Image version information: v1.5.144+bda821777f.20261216T214545Z
+For Jenner lang-en ...
+ Custom version information: v1.5.144
+For Jenner run-api-uncap ...
+ Custom version information: v1.5.144
+NOTE: PROCEDURE PRODUCT_STATUS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+6
+7
+8          data dat_gfr ;
+9            input gfr  ;
+10           SampleID =_n_ ;
+11         datalines;
+72         ;
+73         run ;
+
+NOTE: The data set WORK.DAT_GFR has 60 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74
+75
+76         proc means data=dat_gfr n mean median STDERR ;
+77           var gfr ;
+78         run ;
+NOTE: There were 60 observations read from the data set WORK.DAT_GFR.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80
+81         proc univariate data= dat_gfr ;
+82           histogram gfr / midpoints= 20 to 120 by 3 ;
+83         run ;
+NOTE: There were 60 observations read from the data set WORK.DAT_GFR.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.09 seconds
+      
+
+84
+85
+86         /* median s.e. Bootstrap */
+87
+88         %let NumSamples = 1000 ;       /* number of bootstrap resamples */
+89         proc surveyselect data=dat_gfr NOPRINT seed=1
+90              out=BootSSFreq(rename=(Replicate=SampleID2))
+91              method=urs OUTHITS      /* resample with replacement
+92              							OUTHITSで重複についても表示 */
+93              samprate=1              /* each bootstrap sample has N observations */
+94              /* OUTHITS                 option to suppress the frequency var */
+95              reps=&NumSamples;       /* generate NumSamples bootstrap resamples */
+96         run ;
+NOTE: PROCEDURE SURVEYSELECT used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+97
+98         proc means data=BootSSFreq noprint ;
+99           var gfr ;
+100          output out=out_ds_median median = median ;
+101          by sampleID2 ;
+102        run ;
+NOTE: There were 100 observations read from the data set WORK.BOOTSSFREQ.
+NOTE: The data set WORK.OUT_DS_MEDIAN has 2 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+103
+104        proc means data= out_ds_median stddev ;
+105          var median ;
+106        run ;
+NOTE: There were 2 observations read from the data set WORK.OUT_DS_MEDIAN.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+107
+108
+109
+110
+111
+112
+113        /* Winsorized mean */
+114
+115        proc means data=dat_gfr noprint ;
+116          var gfr ;
+117          output out=out_ds q1=q1 q3=q3 ;
+118        run ;
+NOTE: There were 60 observations read from the data set WORK.DAT_GFR.
+NOTE: The data set WORK.OUT_DS has 1 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+119
+120
+121        data _null_ ;
+122          set out_ds ;
+123          call symputx('q1', q1) ;
+124          call symputx('q3', q3) ;
+125        run ;
+
+NOTE: There were 1 observations read from the data set WORK.OUT_DS.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+126
+127
+128        data dat_gfr_wm ;
+129          set dat_gfr ;
+130          if gfr < &q1. then gfr2 = &q1. ;
+131          else do ;
+132            if gfr < &q3. then gfr2=gfr ;
+133            else gfr2 = &q3. ;
+134          end ;
+135        run ;
+
+NOTE: There were 60 observations read from the data set WORK.DAT_GFR.
+NOTE: The data set WORK.DAT_GFR_WM has 60 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+136
+137        proc means data=dat_gfr_wm mean ;
+138          var gfr2 ;
+139        run ;
+NOTE: There were 60 observations read from the data set WORK.DAT_GFR_WM.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+140
+141
+142        /* finish */
+143
+144
+145
+146        /* Winsorized mean s.e. Bootstrap  */
+147
+148        %let NumSamples = 1000 ;       /* number of bootstrap resamples */
+149        proc surveyselect data=dat_gfr NOPRINT seed=1
+150             out=BootSSFreq(rename=(Replicate=SampleID2))
+151             method=urs OUTHITS      /* resample with replacement
+152             							OUTHITSで重複についても表示 */
+153             samprate=1              /* each bootstrap sample has N observations */
+154             /* OUTHITS                 option to suppress the frequency var */
+155             reps=&NumSamples;       /* generate NumSamples bootstrap resamples */
+156        run ;
+NOTE: PROCEDURE SURVEYSELECT used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+157
+158        proc means data=BootSSFreq noprint ;
+159          var gfr ;
+160          output out=out_ds q1 = q1 q3 = q3 ;
+161          by sampleID2 ;
+162        run ;
+NOTE: There were 100 observations read from the data set WORK.BOOTSSFREQ.
+NOTE: The data set WORK.OUT_DS has 2 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+163
+164        data BootSSFreq_WM ;
+165          merge BootSSFreq out_ds ;
+166          by sampleid2 ;
+167          if gfr < q1 then gfr2 = q1 ;
+168          else do ;
+169            if gfr < q3 then gfr2=gfr ;
+170            else gfr2 = q3 ;
+171          end ;
+172        run ;
+
+NOTE: There were 100 observations read from the data set WORK.BOOTSSFREQ.
+NOTE: There were 2 observations read from the data set WORK.OUT_DS.
+NOTE: The data set WORK.BOOTSSFREQ_WM has 100 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+173
+174        proc means data=BootSSFreq_WM noprint ;
+175          var gfr2 ;
+176          by sampleid2 ;
+177          output out=out_ds_wm mean=mean;
+178        run ;
+NOTE: There were 100 observations read from the data set WORK.BOOTSSFREQ_WM.
+NOTE: The data set WORK.OUT_DS_WM has 2 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+179
+180        proc means data=out_ds_wm stddev ;
+181          var mean ;
+182        run ;
+NOTE: There were 2 observations read from the data set WORK.OUT_DS_WM.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+183
+184
+185
+186
+187

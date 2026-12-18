@@ -1,0 +1,126 @@
+                                                   The Jenner System               17:37 Friday, December 18, 2026     1
+
+                                                  The MEANS Procedure
+
+                     Variable     N            Mean         Std Dev         Minimum         Maximum
+                     ------------------------------------------------------------------------------
+                     age         60      23.8833333       2.1160538      18.0000000      27.0000000
+                     tot         60       0.8200000       1.9076661      -3.3000000       5.1900000
+                     SampleID    60      30.5000000      17.4642492       1.0000000      60.0000000
+                     ------------------------------------------------------------------------------
+
+
+                                                   The Jenner System               17:37 Friday, December 18, 2026     2
+
+
+                                                  The LOESS Procedure
+
+                                              Independent Variable Scaling
+                                                 Scaling applied: None
+
+                                               Statistic             age
+
+                                               Minimum Value    18.00000
+                                               Maximum Value    27.00000
+
+                                                Dependent Variable: tot
+
+                                                      Fit Summary
+
+                                      Fit Method                           kd Tree
+                                      Blending                              Linear
+                                      Number of Observations                    60
+                                      Number of Fitting Points                  10
+                                      kd Tree Bucket Size                        3
+                                      Degree of Local Polynomials                1
+                                      Smoothing Parameter                  0.33300
+                                      Points in Local Neighborhood              19
+                                      Residual Sum of Squares            198.15808
+                                      Trace[L]                             7.68010
+                                      GCV                                  0.07239
+                                      AICC                                 2.53972
+                                      AICC1                              152.44751
+                                      Delta1                              52.15171
+                                      Delta2                              52.07170
+                                      Equivalent Number of Parameters      7.51191
+                                      Lookup Degrees of Freedom           52.23185
+                                      Residual Standard Error              1.94927
+
+
+                                                   The Jenner System               17:37 Friday, December 18, 2026     3
+
+
+                                                  The LOESS Procedure
+
+-------------------------------- SampleID2=1 ---------------------------------
+
+                                              Independent Variable Scaling
+                                                 Scaling applied: None
+
+                                               Statistic             age
+
+                                               Minimum Value    18.00000
+                                               Maximum Value    27.00000
+
+                                                Dependent Variable: tot
+
+                                                      Fit Summary
+
+                                      Fit Method                           kd Tree
+                                      Blending                              Linear
+                                      Number of Observations                    60
+                                      Number of Fitting Points                   9
+                                      kd Tree Bucket Size                        3
+                                      Degree of Local Polynomials                1
+                                      Smoothing Parameter                  0.33300
+                                      Points in Local Neighborhood              19
+                                      Residual Sum of Squares            127.85751
+                                      Trace[L]                             7.35928
+                                      GCV                                  0.04614
+                                      AICC                                 2.08671
+                                      AICC1                              125.23121
+                                      Delta1                              52.51281
+                                      Delta2                              52.15218
+                                      Equivalent Number of Parameters      7.23138
+                                      Lookup Degrees of Freedom           52.87594
+                                      Residual Standard Error              1.56038
+
+
+
+                                                   The Jenner System               17:37 Friday, December 18, 2026     4
+
+                                                  The LOESS Procedure
+
+-------------------------------- SampleID2=2 ---------------------------------
+
+                                              Independent Variable Scaling
+                                                 Scaling applied: None
+
+                                               Statistic             age
+
+                                               Minimum Value    19.00000
+                                               Maximum Value    26.00000
+
+                                                Dependent Variable: tot
+
+                                                      Fit Summary
+
+                                      Fit Method                           kd Tree
+                                      Blending                              Linear
+                                      Number of Observations                    40
+                                      Number of Fitting Points                   8
+                                      kd Tree Bucket Size                        2
+                                      Degree of Local Polynomials                1
+                                      Smoothing Parameter                  0.33300
+                                      Points in Local Neighborhood              13
+                                      Residual Sum of Squares            127.86727
+                                      Trace[L]                             6.32664
+                                      GCV                                  0.11277
+                                      AICC                                 2.62475
+                                      AICC1                              105.11622
+                                      Delta1                              33.40798
+                                      Delta2                              33.13805
+                                      Equivalent Number of Parameters      6.06126
+                                      Lookup Degrees of Freedom           33.68010
+                                      Residual Standard Error              1.95639
+

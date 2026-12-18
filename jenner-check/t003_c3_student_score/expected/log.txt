@@ -1,0 +1,45 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          proc product_status;
+5          run;
+For Base Jenner Software ...
+ Custom version information: v1.5.144
+ Image version information: v1.5.144+bda821777f.20261216T214545Z
+For Jenner lang-en ...
+ Custom version information: v1.5.144
+For Jenner run-api-uncap ...
+ Custom version information: v1.5.144
+NOTE: PROCEDURE PRODUCT_STATUS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+6
+7
+8          data dat_score ;
+9            input mech vecs alg analy stat  ;
+10           SampleID =_n_ ;
+11         datalines;
+34         ;
+35         run ;
+
+NOTE: The data set WORK.DAT_SCORE has 22 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37         proc corr data=dat_score ;
+38         run ;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40
+41
+42

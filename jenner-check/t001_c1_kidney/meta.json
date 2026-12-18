@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_c1_kidney",
+  "source_file": "C1/pgm_C1.sas",
+  "source_blob_sha": "ad74c03c61f51f38462758fd719155b21ff6a4bf",
+  "source_commit": "b0cf7724e8aa7295e02cc79ca9534bce06a77707",
+  "notes": "kidney.txt read inline (first 60 rows); infile replaced by datalines, analysis steps unchanged"
+}
